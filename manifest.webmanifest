@@ -1,0 +1,18 @@
+{
+  "name": "C语言刷题 · 选择题",
+  "short_name": "C语言刷题",
+  "description": "C 语言期末选择题专项练习：140 题、12 个专题，随机抽题、点选项即判分、错题本与收藏。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F6F8",
+  "theme_color": "#0E7C66",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

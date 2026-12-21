@@ -312,7 +312,7 @@
     var last = s.idx === s.qs.length - 1;
     var bar = '<button class="btn soft" data-act="prev"' + (s.idx === 0 ? ' disabled' : '') + '>上一题</button>' +
       '<button class="btn ' + (last && a.answered ? 'warn' : 'primary') + '" data-act="' + (last ? 'finish' : 'next') + '">' +
-      (last ? '交卷' : '下一题') + '</button>';
+      (last ? (s.mode === 'exam' ? '交卷' : '完成') : '下一题') + '</button>';
     var html = '' +
       '<div class="qhd">' +
         '<button class="iconbtn" data-act="quit">‹</button>' +
@@ -425,18 +425,29 @@
         (wrongList.length > 10 ? '<div class="row"><div class="rt" style="font-weight:400;font-size:12.5px;color:var(--muted)">还有 ' + (wrongList.length - 10) + ' 题，见错题本</div></div>' : '') +
         '</div>';
     }
-    var html = '<div class="lhead"><div class="tt">答题总结</div></div>' +
-      '<div class="score"><div><span class="big">' + total + '</span><span class="of">/ 100 分</span></div>' +
+    var isExam = s.mode === 'exam';
+    var html = '<div class="lhead"><div class="tt">' + (isExam ? '答题总结' : '练习总结') + '</div></div>' +
+      '<div class="score">' +
+      (isExam
+        ? '<div><span class="big">' + total + '</span><span class="of">/100 分</span></div>'
+        : '<div><span class="big" style="font-size:26px;letter-spacing:0">练习完成</span>' +
+          '<div class="of" style="margin:8px 0 0">本次练习不计入成绩历史</div></div>') +
       '<div class="grid">' +
         '<div><div class="v" style="color:#1E9E77">' + ok + '</div><div class="k">答对</div></div>' +
         '<div><div class="v" style="color:var(--bad)">' + wrong + '</div><div class="k">答错</div></div>' +
         '<div><div class="v" style="color:var(--muted)">' + un + '</div><div class="k">未答</div></div>' +
         '<div><div class="v" style="color:var(--warn)">' + S.wrong.length + '</div><div class="k">错题本</div></div>' +
       '</div></div>' +
-      wrongHtml +
+      (isExam ? wrongHtml : (wrongList.length ? '<div class="sec-title">本次答错（已收进错题本）</div><div class="rows">' +
+        wrongList.slice(0, 10).map(function(q){
+          var stem = q.stem.replace(/\n/g, ' ');
+          stem = stem.length > 34 ? stem.slice(0, 34) + '…' : stem;
+          return '<div class="row"><div class="rt" style="font-weight:400;font-size:12.5px">' + esc(stem) +
+            '<div class="rd">正确答案：' + q.answer + '. ' + esc(q.options[q.answer]) + '</div></div></div>';
+        }).join('') + '</div>' : '')) +
       '<div style="display:flex;gap:9px;margin-top:18px">' +
         '<button class="btn soft" data-act="home">回到主页</button>' +
-        '<button class="btn primary" data-act="again">再来一套</button>' +
+        '<button class="btn primary" data-act="again">' + (isExam ? '再来一套' : '再练一遍') + '</button>' +
       '</div>';
     paint(html);
   }
@@ -454,7 +465,7 @@
       if(listState.kw){
         var kw = listState.kw.toLowerCase();
         items = items.filter(function(q){
-          return (q.stem + ' ' + Object.keys(q.options).map(function(L){ return q.options[L]; }).join(' ')).toLowerCase().indexOf(kw) >= 0;
+          return (q.stem + ' ' + q.topic + ' ' + Object.keys(q.options).map(function(L){ return q.options[L]; }).join(' ')).toLowerCase().indexOf(kw) >= 0;
         });
       }
       if(listState.topic) items = items.filter(function(q){ return q.topic === listState.topic; });
@@ -569,7 +580,10 @@
         break;
       }
       case 'finish': finishQuiz(); break;
-      case 'again': startExam(); break;
+      case 'again': {
+        if(cur && cur.mode !== 'exam') startPractice(cur.mode); else startExam();
+        break;
+      }
       case 'quit': {
         if(cur){
           var done = answeredCount();

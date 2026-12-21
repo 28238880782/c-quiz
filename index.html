@@ -273,15 +273,15 @@
   /* ---------- 会话 ---------- */
   var cur = null;
   function newSession(list, title, mode){
-    var qs = list.slice();
-    if(mode === 'exam') shuffle(qs);
+    var qs = list.slice();      // 抽题顺序已在 startExam 里随机化，这里保持原样
     var ans = {};
     qs.forEach(function(q){ ans[q.id] = {sel:'', answered:false, correct:null, score:0}; });
     cur = {qs:qs, idx:0, ans:ans, title:title, mode:mode};
     renderQuiz();
   }
   function startExam(){
-    newSession(BANK.slice(0, PLAN), '模拟考试', 'exam');
+    // 每场从全部题库随机抽 20 题（先整体打乱再取前 20 题）
+    newSession(shuffle(BANK.slice()).slice(0, PLAN), '模拟考试', 'exam');
   }
   function startPractice(kind){
     var ids = kind === 'wrong' ? S.wrong : S.fav;
@@ -616,3 +616,4 @@
 </script>
 </body>
 </html>
+

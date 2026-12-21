@@ -30,6 +30,8 @@ iPhone：Safari 打开 → 分享 → 「添加到主屏幕」。
 | `manifest.webmanifest` | PWA 清单（名称、图标、全屏模式） |
 | `sw.js` | Service Worker：导航网络优先、静态资源缓存优先 |
 | `icon-192/512/180/maskable-512.png` | 各尺寸图标 |
+| `data/choice.json` | 140 题题库（可导入其他工具） |
+| `_tools/` | 题库解析、校对与构建脚本（改题后重跑用） |
 
 ## 本地 / 局域网使用
 

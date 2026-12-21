@@ -211,6 +211,7 @@
   /* ---------- 渲染工具 ---------- */
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
       .replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var FENCE = new RegExp(String.fromCharCode(96,96,96) + '[a-zA-Z]*', 'g');
   /* 转义并把 ```c 代码块变成 <pre class="code"> */
   function fmt(s){
     var t = String(s == null ? '' : s);
@@ -423,7 +424,7 @@
     if(wrongList.length){
       wrongHtml = '<div class="sec-title">本次答错（已收进错题本）</div><div class="rows">' +
         wrongList.slice(0, 10).map(function(q){
-          var stem = q.stem.replace(/\n/g, ' ');
+          var stem = q.stem.replace(FENCE, '').replace(/\n/g, ' ');
           stem = stem.length > 34 ? stem.slice(0, 34) + '…' : stem;
           return '<div class="row"><div class="rt" style="font-weight:400;font-size:12.5px">' + esc(stem) +
             '<div class="rd">正确答案：' + q.answer + '. ' + esc(q.options[q.answer]) + '</div></div></div>';
@@ -446,7 +447,7 @@
       '</div></div>' +
       (isExam ? wrongHtml : (wrongList.length ? '<div class="sec-title">本次答错（已收进错题本）</div><div class="rows">' +
         wrongList.slice(0, 10).map(function(q){
-          var stem = q.stem.replace(/\n/g, ' ');
+          var stem = q.stem.replace(FENCE, '').replace(/\n/g, ' ');
           stem = stem.length > 34 ? stem.slice(0, 34) + '…' : stem;
           return '<div class="row"><div class="rt" style="font-weight:400;font-size:12.5px">' + esc(stem) +
             '<div class="rd">正确答案：' + q.answer + '. ' + esc(q.options[q.answer]) + '</div></div></div>';
@@ -636,4 +637,5 @@
 </script>
 </body>
 </html>
+
 

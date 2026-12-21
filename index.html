@@ -200,7 +200,13 @@
     toastEl.textContent = msg; toastEl.className = 'toast show';
     clearTimeout(toast._t); toast._t = setTimeout(function(){ toastEl.className = 'toast'; }, 1600);
   }
-  function applyScale(){ document.documentElement.style.fontSize = (16 * (S.ui.scale || 1)) + 'px'; }
+  /* 字号三档：整页等比缩放（样式里字号是 px，改根字号不会生效，用 zoom 才能真正放大） */
+  function applyScale(){
+    var k = S.ui.scale || 1;
+    var root = document.documentElement;
+    if('zoom' in root.style){ root.style.zoom = k; root.style.fontSize = ''; }
+    else { root.style.fontSize = (16 * k) + 'px'; }   // 老浏览器降级
+  }
 
   /* ---------- 渲染工具 ---------- */
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')

@@ -1,6 +1,6 @@
 /* C语言刷题 PWA Service Worker
    策略：页面导航走网络优先（保证能拿到新版本），静态资源走缓存优先（离线可用）。 */
-const CACHE = 'cqz-v3';
+const CACHE = 'cqz-v4';
 const PRECACHE = [
   './',
   './index.html',
